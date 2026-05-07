@@ -3,7 +3,7 @@ from mysql.connector import Error
 
 class Conexion:
     def __init__(self):
-        config = {
+        self.config = {
         "host":'localhost',
         "user":"root",
         "password":"",
@@ -11,20 +11,20 @@ class Conexion:
         }
         self.conexion = None
         self.cursor = None
-def conectar(self):
+    def conectar(self):
         try:
             self.conexion = mysql.connector.connect(**self.config)
             if self.conexion.is_connected():
-               print("Conexión exitosa")
-               self.cursor = self.conexion.cursor()
+                print("Conexión exitosa")
+                self.cursor = self.conexion.cursor()
         except Error as e:
             print(f"ERROR: {e}")
-#Sirve para insertar modificar o eliminar
-def insertar(self, sql, valores):
-     self.cursor.execute(sql,valores)
-     self.conexion.commit()
-#Sirve para seleccionar bonito
-def seleccionar(self, sql):
-     self.cursor.execute(sql)
-     resultado = self.cursor.fetchal00l()
-     return resultado
+    #Sirve para insertar modificar o eliminar
+    def insertar(self, sql, valores):
+        self.cursor.execute(sql,valores)
+        self.conexion.commit()
+    #Sirve para seleccionar bonito
+    def seleccionar(self, sql):
+        self.cursor.execute(sql)
+        resultado = self.cursor.fetchal00l()
+        return resultado
